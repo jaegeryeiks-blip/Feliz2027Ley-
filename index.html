@@ -2,303 +2,611 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Feliz 2027, My Tiny Ley ✮</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Feliz 2027, My Tiny Ley ✮.𖦹</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg1: #16092b;
-      --bg2: #351159;
-      --card: rgba(255, 255, 255, 0.09);
-      --border: rgba(255, 255, 255, 0.2);
-      --pink: #ff5ca8;
-      --peach: #ffae6d;
-      --soft: #f5e6ff;
+      --bg-deep: #070312;
+      --bg-mid: #1a0b33;
+      --gold: #ffd479;
+      --pink: #ff69b4;
+      --soft: #f5e9ff;
+      --glass: rgba(18, 9, 36, 0.78);
+      --border: rgba(255, 212, 121, 0.35);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, var(--bg2), var(--bg1) 75%);
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 48%, #26104a 0%, var(--bg-mid) 35%, var(--bg-deep) 85%);
       color: #fff;
-      overflow-x: hidden;
-      padding: 20px 14px 60px;
+      font-family: "Quicksand", system-ui, sans-serif;
+      touch-action: manipulation;
     }
+
     #fxCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      pointer-events: none;
       z-index: 0;
+      pointer-events: none;
     }
-    .float-layer {
+
+    .top-header {
+      position: fixed;
+      top: 14px;
+      left: 0;
+      right: 0;
+      z-index: 15;
+      text-align: center;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+
+    .top-header h1 {
+      font-family: "Caveat", cursive;
+      font-size: clamp(2rem, 7.5vw, 3.2rem);
+      line-height: 1.05;
+      color: #fff9e6;
+      text-shadow: 0 0 18px rgba(255, 212, 121, 0.65), 0 0 36px rgba(255, 105, 180, 0.35);
+    }
+
+    .top-glyph {
+      margin-top: 2px;
+      font-size: 1.15rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-shadow: 0 0 12px rgba(255, 212, 121, 0.8);
+    }
+
+    .scene {
       position: fixed;
       inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
-    .nick-chip {
-      position: absolute;
-      pointer-events: auto;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      backdrop-filter: blur(6px);
-      color: var(--soft);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.2s ease, background 0.2s ease;
-      animation: drift var(--dur, 9s) ease-in-out infinite alternate;
-    }
-    .nick-chip:hover { transform: scale(1.12); background: rgba(255, 92, 168, 0.35); }
-    @keyframes drift {
-      from { transform: translateY(0px) rotate(-2deg); }
-      to { transform: translateY(-18px) rotate(3deg); }
-    }
-    .wrap {
-      position: relative;
       z-index: 2;
-      max-width: 540px;
-      margin: 0 auto;
       display: grid;
-      gap: 16px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      border-radius: 24px;
-      padding: 24px 20px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.38);
-    }
-    .hero { text-align: center; }
-    .glyphs { letter-spacing: 6px; color: #ffd6f0; font-size: 1rem; margin-bottom: 8px; }
-    h1 { font-size: 1.9rem; line-height: 1.15; margin-bottom: 10px; }
-    .sub { color: var(--soft); line-height: 1.55; font-size: 0.98rem; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
-    button {
-      border: none;
-      border-radius: 999px;
-      padding: 12px 20px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      color: #fff;
-      background: linear-gradient(135deg, var(--pink), var(--peach));
-      transition: transform 0.15s ease;
-    }
-    button.secondary {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-    button:active { transform: scale(0.95); }
-    .toast {
-      margin-top: 12px;
-      min-height: 22px;
-      color: #ffe39f;
-      font-size: 0.92rem;
-      text-align: center;
-    }
-    .hidden { display: none; }
-    h2 { font-size: 1.25rem; margin-bottom: 10px; color: #ffd8f0; }
-    .letter p { margin-bottom: 12px; line-height: 1.65; color: #f8efff; font-size: 0.97rem; }
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-top: 10px;
-    }
-    .photo-card {
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 18px;
+      place-items: center;
       overflow: hidden;
     }
-    .photo-card img {
+
+    .core {
+      position: relative;
+      z-index: 4;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: radial-gradient(circle, rgba(255, 212, 121, 0.32) 0%, rgba(255, 105, 180, 0.14) 55%, transparent 72%);
+      border: 1.5px solid rgba(255, 212, 121, 0.55);
+      box-shadow: 0 0 40px rgba(255, 212, 121, 0.38), inset 0 0 28px rgba(255, 105, 180, 0.25);
+      animation: pulseCore 3.6s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    .core-symbol {
+      font-size: 2rem;
+      line-height: 1;
+      color: #fff6d1;
+      text-shadow: 0 0 14px var(--gold), 0 0 28px rgba(255, 105, 180, 0.65);
+      letter-spacing: 2px;
+    }
+
+    .core-sub {
+      font-size: 0.72rem;
+      color: #ffe9b8;
+      margin-top: 6px;
+      opacity: 0.9;
+    }
+
+    @keyframes pulseCore {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 36px rgba(255, 212, 121, 0.35), inset 0 0 22px rgba(255, 105, 180, 0.22); }
+      50% { transform: scale(1.06); box-shadow: 0 0 58px rgba(255, 212, 121, 0.6), inset 0 0 34px rgba(255, 105, 180, 0.35); }
+    }
+
+    .orbit-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .photo-node {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 66px;
+      height: 66px;
+      margin-left: -33px;
+      margin-top: -33px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 212, 121, 0.65);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 12px rgba(255, 212, 121, 0.22);
+      background: linear-gradient(145deg, rgba(255, 105, 180, 0.25), rgba(38, 16, 74, 0.9));
+      pointer-events: auto;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+      will-change: transform, opacity;
+    }
+
+    .photo-node:hover {
+      border-color: #fff;
+      z-index: 12 !important;
+    }
+
+    .photo-node img {
       width: 100%;
-      height: 190px;
+      height: 100%;
       object-fit: cover;
       display: block;
-      background: rgba(255, 255, 255, 0.06);
     }
-    .photo-cap { padding: 10px 12px; }
-    .photo-cap strong { display: block; font-size: 0.95rem; color: #fff; }
-    .photo-cap span { font-size: 0.82rem; color: #e4c9ff; }
-    .quiz-opt {
-      display: block;
+
+    .photo-node .fallback-label {
       width: 100%;
-      text-align: left;
-      margin-top: 8px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-    .final-box {
+      height: 100%;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      color: #ffe9b8;
       text-align: center;
-      border: 1px solid rgba(255, 174, 109, 0.55);
-      background: linear-gradient(160deg, rgba(255, 92, 168, 0.22), rgba(255, 174, 109, 0.12));
+      padding: 4px;
+    }
+
+    .nick-node {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 212, 121, 0.35);
+      backdrop-filter: blur(4px);
+      font-size: 0.74rem;
+      color: #fff2cc;
+      white-space: nowrap;
+      pointer-events: auto;
+      cursor: pointer;
+      will-change: transform, opacity;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 16;
+      max-width: 88vw;
+      background: rgba(15, 7, 30, 0.82);
+      border: 1px solid rgba(255, 212, 121, 0.35);
+      color: #ffe9b8;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .music-bar {
+      position: fixed;
+      left: 14px;
+      bottom: 16px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      padding: 8px 12px;
+      border-radius: 999px;
+      max-width: calc(100vw - 96px);
+    }
+
+    .music-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--gold), var(--pink));
+      color: #16092b;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .music-title {
+      font-size: 0.78rem;
+      color: #fff2cc;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .envelope-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 20;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle, rgba(255, 212, 121, 0.28), rgba(24, 10, 48, 0.92));
+      box-shadow: 0 0 24px rgba(255, 212, 121, 0.45);
+      color: #fff5d6;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(5, 2, 12, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      padding: 18px;
+    }
+
+    .modal.open { display: grid; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: linear-gradient(165deg, rgba(35, 14, 68, 0.96), rgba(14, 6, 28, 0.98));
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+      position: relative;
+    }
+
+    .close-btn {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .modal-card h2 {
+      font-family: "Caveat", cursive;
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .letter-body {
+      white-space: pre-line;
+      line-height: 1.65;
+      color: #f8efff;
+      font-size: 0.96rem;
+    }
+
+    .photo-modal-img {
+      width: 100%;
+      max-height: 52vh;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 212, 121, 0.45);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .photo-modal-nick {
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .photo-modal-text {
+      line-height: 1.55;
+      color: #f8efff;
+      font-size: 0.95rem;
     }
   </style>
 </head>
 <body>
   <canvas id="fxCanvas"></canvas>
-  <div class="float-layer" id="floatLayer"></div>
 
-  <main class="wrap">
-    <section class="card hero">
-      <div class="glyphs">✮ 𖦹 ✦ ✧ ⋆ ˚｡♡</div>
-      <h1>Feliz 2027, My Tiny Ley</h1>
-      <p class="sub">
-        Toca los apodos que flotan, dispara fuegos artificiales y abre tu paquete completo de amor + micro-caos.
-      </p>
-      <div class="btn-row">
-        <button id="openBtn" type="button">Toca para recibir el 2027 ✮</button>
-        <button id="fireBtn" class="secondary" type="button">Fuegos 𖦹</button>
-        <button id="musicBtn" class="secondary" type="button">▶ Música</button>
+  <header class="top-header">
+    <h1>Feliz 2027, My Tiny Ley</h1>
+    <div class="top-glyph">✮.𖦹</div>
+  </header>
+
+  <main class="scene" id="scene">
+    <div class="orbit-layer" id="orbitLayer"></div>
+    <div class="core" id="coreBtn" title="Toca para fuegos artificiales">
+      <div>
+        <div class="core-symbol">✮.𖦹</div>
+        <div class="core-sub">toca las fotos</div>
       </div>
-      <div class="toast" id="toast">Tip: toca cualquiera de mis apodos flotantes.</div>
-      <!-- Sube cancion.mp3 a tu repo si quieres música local -->
-      <audio id="bgAudio" src="cancion.mp3" loop preload="none"></audio>
-    </section>
-
-    <div id="content" class="hidden">
-      <section class="card letter">
-        <h2>Carta oficial del comité de fans de Ley ✧</h2>
-        <p>Mi Tiny Ley,</p>
-        <p>
-          Empezar este 2027 contigo se siente como ganar el premio mayor sin haber comprado boleto...
-          o como cuando crees que todo está normal y de repente llega una microbia chiquita a robarte
-          la paz, la sonrisa y media cabeza.
-        </p>
-        <p>
-          Gracias por aguantar mis ocurrencias, por cada risa que se nos sale sin avisar y por hacer
-          que hasta los días más random tengan historia. Prometo seguir siendo tu fan número uno,
-          tu apoyo en lo serio y tu cómplice en lo absurdo.
-        </p>
-        <p>
-          Que este año nos traiga salud, metas cumplidas, abrazos largos y cero dramas innecesarios.
-        </p>
-      </section>
-
-      <section class="card">
-        <h2>Álbum de edición limitada ✮</h2>
-        <div class="gallery">
-          <article class="photo-card">
-            <img src="foto1.jpg" alt="Foto 1" onerror="this.style.background='#4a1d6e'" />
-            <div class="photo-cap">
-              <strong>La microbia más cute 𖦹</strong>
-              <span>Mi Microbia · Archivo 2027</span>
-            </div>
-          </article>
-          <article class="photo-card">
-            <img src="foto2.jpg" alt="Foto 2" onerror="this.style.background='#5c1f5c'" />
-            <div class="photo-cap">
-              <strong>Corazón de bolsillo ✦</strong>
-              <span>Mi Cosaron · Día favorito</span>
-            </div>
-          </article>
-          <article class="photo-card">
-            <img src="foto3.jpg" alt="Foto 3" onerror="this.style.background='#3b2266'" />
-            <div class="photo-cap">
-              <strong>Modo Xaxa activado ✧</strong>
-              <span>Mi Xaxa · Pura risa</span>
-            </div>
-          </article>
-          <article class="photo-card">
-            <img src="foto4.jpg" alt="Foto 4" onerror="this.style.background='#63284d'" />
-            <div class="photo-cap">
-              <strong>Siempre mi persona ⋆</strong>
-              <span>My Dear · Rumbo a más</span>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>Mini-juego: ¿Qué tanto sabes de este 2027? ˚｡</h2>
-        <p class="sub" id="qText"></p>
-        <div id="qOptions"></div>
-        <div class="toast" id="qFeedback"></div>
-      </section>
-
-      <section class="card final-box">
-        <h2>Veredicto final ✮♡</h2>
-        <p class="sub">
-          Sin importar cuántos chistes malos suelte, este 2027 mi lugar favorito sigue siendo contigo,
-          <strong>My Tiny Ley</strong>.
-        </p>
-      </section>
     </div>
   </main>
 
+  <div class="toast" id="toast">Toca una foto, un apodo o el sobre para leer tu carta.</div>
+
+  <div class="music-bar">
+    <button class="music-btn" id="musicBtn" type="button">▶</button>
+    <div class="music-title" id="musicTitle">Every Breath You Take ♥</div>
+    <audio id="bgAudio" src="cancion.mp3" loop preload="none"></audio>
+  </div>
+
+  <button class="envelope-btn" id="openLetterBtn" type="button" aria-label="Abrir carta">✉</button>
+
+  <div class="modal" id="letterModal">
+    <div class="modal-card">
+      <button class="close-btn" id="closeLetterBtn" type="button">✕</button>
+      <h2>Para My Tiny Ley ✮.𖦹</h2>
+      <div class="letter-body" id="letterContent">Microbia, espero que al momento de leer esto te encuentres bien y, si no lo estás o pasas por un momento difícil y yo no puedo estar para ti, espero que al venir aquí puedas contentarte un poco. Hice este pequeño lugar para nosotros, para que nos recuerdes con cariño y amor; espero que, pase como pase el tiempo, siempre volvamos al mismo lugar y al mismo sentir.
+
+Nada me haría más feliz que seguir contigo y que pienses de manera linda en mí y en nosotros, porque eres la chica más hermosa que mis ojos podrán ver, la dama más preocupada y sincera que conoceré, la persona que me gusta, la chica de mis sueños y la chica que espero ver todos los días en mis realidades. Te amo sin pensarlo, lo hago sin dudarlo, porque sé que soy feliz al hacerlo; soy feliz sabiendo que me quieres, sabiendo que me amas y sabiendo que te preocupas por mí.
+
+Soy feliz manteniendo todo lo bueno que eres, demuestras y das conmigo. No quiero olvidarme de eso nunca, no quiero olvidarme de ti nunca: aunque la vida, la muerte, el destino y las circunstancias puedan separarnos, cada momento, segundo, sentimiento y emoción que he vivido contigo se quedará en la eternidad de mi pensar. También me gustaría que eso fuera para ti. Quiero ser el aire que respires, el viento que mueva tu pelo, el alimento que te deje satisfecha, lo que tus ojos se complazcan en ver y todo lo que necesites; eso quiero ser.
+
+Eres una parte importante de mi vida, eres irreemplazable, inolvidable, a la medida; eres todo lo que necesito, desde el más mínimo detalle de tu cuerpo hasta el más complejo de tus pensamientos. Y la verdad, eso es algo que me contenta porque significa que eres única, única para mí, y por eso y muchas cosas más te amo.
+
+Pasamos a 2027 juntos y espero que sigamos pasando en el tiempo días, meses y años igual; que la chispa que tengamos nunca se apague y, si llega a cambiar, que sea para bien. Eres la chica que quiero en mi vida y con quién quiero estar, nunca lo olvides. Te amo, Tiny; no es una palabra simple: en ella llevo todo lo que siento por ti y todo lo que aún no encuentro cómo expresar. Por eso te lo digo siempre: te amo, te amo con todo, te amo siempre, te amo ✮.𖦹.....</div>
+    </div>
+  </div>
+
+  <div class="modal" id="photoModal">
+    <div class="modal-card">
+      <button class="close-btn" id="closePhotoBtn" type="button">✕</button>
+      <img id="photoModalImg" class="photo-modal-img" src="" alt="Recuerdo" />
+      <div class="photo-modal-nick" id="photoModalNick"></div>
+      <div class="photo-modal-text" id="photoModalText"></div>
+    </div>
+  </div>
+
   <script>
-    const nicknames = [
-      { label: "Mi Cosaron 𖦹", msg: "Mi Cosaron: late más fuerte cuando te conectas." },
-      { label: "My Tiny ✦", msg: "My Tiny: chiquita en tamaño, gigante en importancia." },
-      { label: "Mi Microbia ✧", msg: "Mi Microbia: infección benigna que no quiero curar." },
-      { label: "Mi Ley ✮", msg: "Mi Ley: la única regla que sí me gusta cumplir." },
-      { label: "Mi Xaxa ⋆", msg: "Mi Xaxa: modo carcajada desbloqueado." },
-      { label: "Muy Dear ˚｡", msg: "Muy Dear: de lo más valioso que me dejó el camino." }
+    const AUDIO_CONFIG = {
+      file: "cancion.mp3",
+      title: "Every Breath You Take ♥"
+    };
+
+    const APODOS = [
+      { name: "Mi Cosaron", note: "Mi Cosaron, siempre latiendo por ti." },
+      { name: "Mon Cœur", note: "Mon Cœur, mi lugar favorito." },
+      { name: "My Tiny", note: "My Tiny, chiquita y enorme a la vez." },
+      { name: "Mi Microbia", note: "Mi Microbia, la mejor coincidencia." },
+      { name: "Mon Amour", note: "Mon Amour, hoy y en todo el 2027." },
+      { name: "Mi Ley", note: "Mi Ley, la única regla que quiero cumplir." },
+      { name: "Mi Xaxa", note: "Mi Xaxa, la risa que me salva." },
+      { name: "Muy Dear", note: "Muy Dear, irreemplazable." }
     ];
 
-    const layer = document.getElementById("floatLayer");
-    const toast = document.getElementById("toast");
+    const FOTOS = [
+      { src: "foto1.jpg",  nick: "Mi Cosaron",  text: "Mi corazón late por ti." },
+      { src: "foto2.jpg",  nick: "Mon Cœur",    text: "Contigo cualquier día es especial." },
+      { src: "foto3.jpg",  nick: "My Tiny",     text: "Mi amor, mi risa, mi todo." },
+      { src: "foto4.jpg",  nick: "Mi Microbia", text: "Te quiero más que al WiFi." },
+      { src: "foto5.jpg",  nick: "Mon Amour",   text: "Eres mi paz y mi caos 🌚💕." },
+      { src: "foto6.jpg",  nick: "Mi Ley",      text: "Mi corazón es tuyo." },
+      { src: "foto7.jpg",  nick: "Mi Xaxa",     text: "Contigo me siento en casa (aunque me corran de la mía)." },
+      { src: "foto8.jpg",  nick: "Muy Dear",    text: "Te adoro (aunque a veces me desesperes)." },
+      { src: "foto9.jpg",  nick: "Mon Cœur",    text: "Eres la parte buena de mis días." },
+      { src: "foto10.jpg", nick: "My Tiny",     text: "Me gusta cómo me miras." },
+      { src: "foto11.jpg", nick: "Mi Microbia", text: "Amo tus ojos." },
+      { src: "foto12.jpg", nick: "Mon Amour",   text: "En un mundo de variables eres mi constante." },
+      { src: "foto13.jpg", nick: "Mi Cosaron",  text: "I wolf you." },
+      { src: "foto14.jpg", nick: "Mi Ley",      text: "I want you." },
+      { src: "foto15.jpg", nick: "Mi Xaxa",     text: "I miss you." },
+      { src: "foto16.jpg", nick: "Muy Dear",    text: "I need you." },
+      { src: "foto17.jpg", nick: "Mon Cœur",    text: "My girl." },
+      { src: "foto18.jpg", nick: "My Tiny",     text: "I wanna be yours." },
+      { src: "foto19.jpg", nick: "Mon Amour",   text: "Sacas lo mejor de mí." },
+      { src: "foto20.jpg", nick: "My Tiny Ley", text: "The Lady in My Life." }
+    ];
 
-    nicknames.forEach((item, i) => {
-      const el = document.createElement("button");
-      el.type = "button";
-      el.className = "nick-chip";
-      el.textContent = item.label;
-      el.style.left = `${8 + ((i * 17) % 74)}%`;
-      el.style.top = `${10 + ((i * 23) % 72)}%`;
-      el.style.setProperty("--dur", `${7 + (i % 4) * 2}s`);
-      el.addEventListener("click", (e) => {
-        toast.textContent = item.msg;
-        spawnBurst(e.clientX, e.clientY, 18);
-      });
-      layer.appendChild(el);
+    const orbitLayer = document.getElementById("orbitLayer");
+    const toast = document.getElementById("toast");
+    const bgAudio = document.getElementById("bgAudio");
+    const musicBtn = document.getElementById("musicBtn");
+    const musicTitle = document.getElementById("musicTitle");
+
+    bgAudio.src = AUDIO_CONFIG.file;
+    musicTitle.textContent = AUDIO_CONFIG.title;
+
+    musicBtn.addEventListener("click", async () => {
+      if (bgAudio.paused) {
+        try {
+          await bgAudio.play();
+          musicBtn.textContent = "❚❚";
+        } catch {
+          toast.textContent = `Sube "${AUDIO_CONFIG.file}" a tu repo de GitHub para escucharla.`;
+        }
+      } else {
+        bgAudio.pause();
+        musicBtn.textContent = "▶";
+      }
     });
 
-    // Fuegos artificiales en canvas
+    const letterModal = document.getElementById("letterModal");
+    const photoModal = document.getElementById("photoModal");
+    document.getElementById("openLetterBtn").addEventListener("click", () => letterModal.classList.add("open"));
+    document.getElementById("closeLetterBtn").addEventListener("click", () => letterModal.classList.remove("open"));
+    document.getElementById("closePhotoBtn").addEventListener("click", () => photoModal.classList.remove("open"));
+    [letterModal, photoModal].forEach((m) => {
+      m.addEventListener("click", (e) => {
+        if (e.target === m) m.classList.remove("open");
+      });
+    });
+
+    const photoNodes = FOTOS.map((f, i) => {
+      const el = document.createElement("div");
+      el.className = "photo-node";
+
+      const img = document.createElement("img");
+      img.src = f.src;
+      img.alt = f.nick;
+      img.onerror = () => {
+        img.remove();
+        const fb = document.createElement("div");
+        fb.className = "fallback-label";
+        fb.textContent = `Foto ${i + 1}`;
+        el.appendChild(fb);
+      };
+      el.appendChild(img);
+
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        document.getElementById("photoModalImg").src = f.src;
+        document.getElementById("photoModalNick").textContent = `${f.nick} · ✮.𖦹`;
+        document.getElementById("photoModalText").textContent = f.text;
+        photoModal.classList.add("open");
+        spawnBurst(e.clientX, e.clientY, 26);
+      });
+
+      orbitLayer.appendChild(el);
+      const ring = i < 6 ? 0 : i < 13 ? 1 : 2;
+      const ringCount = ring === 0 ? 6 : ring === 1 ? 7 : 7;
+      const ringIdx = ring === 0 ? i : ring === 1 ? i - 6 : i - 13;
+      return { el, ring, angle: (Math.PI * 2 * ringIdx) / ringCount };
+    });
+
+    const shuffledApodos = [...APODOS].sort(() => Math.random() - 0.5);
+    const nickNodes = shuffledApodos.map((a, i) => {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = "nick-node";
+      el.textContent = a.name;
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toast.textContent = `${a.name}: ${a.note}`;
+        spawnBurst(e.clientX, e.clientY, 18);
+      });
+      orbitLayer.appendChild(el);
+      return { el, angle: (Math.PI * 2 * i) / shuffledApodos.length };
+    });
+
+    let t = 0;
+    function animateOrbits() {
+      t += 0.0045;
+      const minDim = Math.min(window.innerWidth, window.innerHeight);
+      const rxList = [minDim * 0.28, minDim * 0.40, minDim * 0.48];
+      const ryList = [minDim * 0.19, minDim * 0.30, minDim * 0.40];
+      const speeds = [0.65, -0.45, 0.32];
+
+      photoNodes.forEach((n) => {
+        const a = n.angle + t * speeds[n.ring];
+        const x = Math.cos(a) * rxList[n.ring];
+        const y = Math.sin(a) * ryList[n.ring];
+        const depth = (Math.sin(a) + 1) / 2;
+        const scale = 0.72 + depth * 0.42;
+        n.el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+        n.el.style.opacity = `${0.52 + depth * 0.48}`;
+        n.el.style.zIndex = `${Math.round(depth * 10)}`;
+      });
+
+      nickNodes.forEach((n, idx) => {
+        const a = n.angle - t * 0.38;
+        const x = Math.cos(a) * (minDim * 0.34);
+        const y = Math.sin(a) * (minDim * 0.25) + Math.sin(t * 2 + idx) * 8;
+        const depth = (Math.sin(a) + 1) / 2;
+        n.el.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) scale(${0.85 + depth * 0.2})`;
+        n.el.style.opacity = `${0.6 + depth * 0.4}`;
+        n.el.style.zIndex = `${2 + Math.round(depth * 6)}`;
+      });
+
+      requestAnimationFrame(animateOrbits);
+    }
+    animateOrbits();
+
     const canvas = document.getElementById("fxCanvas");
     const ctx = canvas.getContext("2d");
+    let stars = [];
     let particles = [];
 
     function resize() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
+      stars = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.6 + 0.3,
+        a: Math.random(),
+        d: (Math.random() - 0.5) * 0.02
+      }));
     }
     window.addEventListener("resize", resize);
     resize();
 
-    function spawnBurst(x, y, count = 36) {
-      const palette = ["#ff5ca8", "#ffae6d", "#ffe39f", "#b983ff", "#7cf4ff"];
-      const glyphs = ["✮", "𖦹", "✦", "✧", "•"];
+    function spawnBurst(x, y, count = 32) {
+      const palette = ["#ffd479", "#ff69b4", "#ffe9b8", "#c299ff", "#7cf4ff"];
+      const glyphs = ["✮", "𖦹", "✦", "✧", "⋆", "♡"];
       for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
-        const speed = 1.6 + Math.random() * 4.2;
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+        const speed = 1.4 + Math.random() * 4.2;
         particles.push({
           x, y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           life: 1,
-          decay: 0.014 + Math.random() * 0.015,
+          decay: 0.014 + Math.random() * 0.016,
           color: palette[Math.floor(Math.random() * palette.length)],
-          glyph: glyphs[Math.floor(Math.random() * glyphs.length)],
-          size: 12 + Math.random() * 10
+          glyph: i % 3 === 0 ? glyphs[Math.floor(Math.random() * glyphs.length)] : "•",
+          size: 11 + Math.random() * 10
         });
       }
     }
 
+    document.getElementById("coreBtn").addEventListener("click", (e) => {
+      spawnBurst(e.clientX, e.clientY, 44);
+      toast.textContent = "✮.𖦹 Feliz 2027, My Tiny Ley ✮.𖦹";
+    });
+
+    document.getElementById("scene").addEventListener("click", (e) => {
+      spawnBurst(e.clientX, e.clientY, 26);
+    });
+
+    setInterval(() => {
+      spawnBurst(
+        canvas.width * (0.15 + Math.random() * 0.7),
+        canvas.height * (0.15 + Math.random() * 0.55),
+        22
+      );
+    }, 2800);
+
     function loop() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (const s of stars) {
+        s.a += s.d;
+        if (s.a < 0.15 || s.a > 1) s.d *= -1;
+        ctx.globalAlpha = s.a;
+        ctx.fillStyle = "#fff8dc";
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
       particles = particles.filter((p) => p.life > 0);
       for (const p of particles) {
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.05;
+        p.vy += 0.04;
         p.life -= p.decay;
         ctx.globalAlpha = Math.max(0, p.life);
         ctx.fillStyle = p.color;
@@ -309,83 +617,6 @@
       requestAnimationFrame(loop);
     }
     loop();
-
-    document.getElementById("fireBtn").addEventListener("click", () => {
-      spawnBurst(canvas.width * 0.3, canvas.height * 0.35, 34);
-      spawnBurst(canvas.width * 0.72, canvas.height * 0.28, 34);
-    });
-
-    document.getElementById("openBtn").addEventListener("click", (e) => {
-      document.getElementById("content").classList.remove("hidden");
-      e.target.textContent = "¡Feliz 2027! ✮♡";
-      spawnBurst(canvas.width * 0.5, canvas.height * 0.35, 55);
-    });
-
-    const audio = document.getElementById("bgAudio");
-    const musicBtn = document.getElementById("musicBtn");
-    musicBtn.addEventListener("click", async () => {
-      if (audio.paused) {
-        try {
-          await audio.play();
-          musicBtn.textContent = "❚❚ Pausar";
-        } catch {
-          toast.textContent = "Sube un archivo cancion.mp3 a tu repo para activar el audio.";
-        }
-      } else {
-        audio.pause();
-        musicBtn.textContent = "▶ Música";
-      }
-    });
-
-    // Mini-juego de preguntas
-    const questions = [
-      {
-        q: "1/3 · ¿Cuál es el diagnóstico oficial de Ley este 2027?",
-        opts: ["Microbia de alta ternura", "Error 404 sin solución", "Planeta en órbita"],
-        ok: 0,
-        note: "¡Correcto! Cero cura, solo abrazos."
-      },
-      {
-        q: "2/3 · Si nos toca elegir plan este año, ¿qué gana?",
-        opts: ["Estar juntos y reírnos de todo", "Hacer impuestos", "Dormir separados"],
-        ok: 0,
-        note: "Obvio. Con eso ya ganamos el 2027."
-      },
-      {
-        q: "3/3 · ¿Quién manda en este vínculo?",
-        opts: ["El algoritmo", "My Tiny Ley (con sobornos de cariño)", "Nadie"],
-        ok: 1,
-        note: "Sabia decisión. Te quiero un montón."
-      }
-    ];
-
-    let qIdx = 0;
-    const qText = document.getElementById("qText");
-    const qOptions = document.getElementById("qOptions");
-    const qFeedback = document.getElementById("qFeedback");
-
-    function renderQ() {
-      const item = questions[qIdx];
-      qText.textContent = item.q;
-      qOptions.innerHTML = "";
-      qFeedback.textContent = "";
-      item.opts.forEach((opt, i) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "quiz-opt";
-        b.textContent = opt;
-        b.addEventListener("click", () => {
-          qFeedback.textContent = item.note;
-          spawnBurst(canvas.width * 0.5, canvas.height * 0.65, 24);
-          setTimeout(() => {
-            qIdx = (qIdx + 1) % questions.length;
-            renderQ();
-          }, 1300);
-        });
-        qOptions.appendChild(b);
-      });
-    }
-    renderQ();
   </script>
 </body>
 </html>
