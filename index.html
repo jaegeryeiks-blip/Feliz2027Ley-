@@ -366,4 +366,462 @@
     .letter-body {
       white-space: pre-line;
       line-height: 1.68;
-      color: #f9
+      color: #f9f3ff;
+      font-size: 0.96rem;
+    }
+
+    .photo-modal-img {
+      width: 100%;
+      max-height: 52vh;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 224, 150, 0.45);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .photo-modal-nick {
+      font-size: 0.82rem;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .photo-modal-text {
+      line-height: 1.55;
+      color: #f9f3ff;
+      font-size: 0.96rem;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="intro-gate" id="introGate">
+    <button class="heart-trigger" id="enterBtn" type="button" aria-label="Entrar">
+      <span class="heart-shape">♥</span>
+      <span class="heart-label">toca aquí</span>
+    </button>
+  </div>
+
+  <header class="top-header" id="topHeader">
+    <h1>Feliz 2027, My Tiny Ley</h1>
+    <div class="top-glyph">✮.𖦹</div>
+  </header>
+
+  <main class="galaxy-viewport" id="viewport">
+    <div class="galaxy-world" id="world">
+      <div class="core-star" id="coreStar">
+        <svg class="core-heart-svg" viewBox="0 0 160 150" aria-hidden="true">
+          <defs>
+            <linearGradient id="goldHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff4c4" />
+              <stop offset="50%" stop-color="#ffd166" />
+              <stop offset="100%" stop-color="#d6831c" />
+            </linearGradient>
+            <radialGradient id="heartGlow" cx="50%" cy="46%" r="52%">
+              <stop offset="0%" stop-color="rgba(255,226,140,0.34)" />
+              <stop offset="100%" stop-color="rgba(255,226,140,0)" />
+            </radialGradient>
+          </defs>
+          <circle cx="80" cy="74" r="70" fill="url(#heartGlow)" />
+          <path
+            d="M80 134 C34 102, 12 73, 18 46 C23 24, 48 16, 68 29 C74 33, 78 39, 80 44 C82 39, 86 33, 92 29 C112 16, 137 24, 142 46 C148 73, 126 102, 80 134 Z"
+            fill="rgba(255, 210, 110, 0.08)"
+            stroke="url(#goldHeartGrad)"
+            stroke-width="2.6"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span class="core-symbol">✮.𖦹</span>
+      </div>
+    </div>
+  </main>
+
+  <div class="zoom-controls">
+    <button class="zoom-btn" id="zoomIn" type="button" aria-label="Acercar">+</button>
+    <button class="zoom-btn" id="zoomOut" type="button" aria-label="Alejar">−</button>
+  </div>
+
+  <div class="music-bar">
+    <button class="music-btn" id="musicBtn" type="button">▶</button>
+    <div class="music-title" id="musicTitle">Every Breath You Take ♥</div>
+    <audio id="bgAudio" src="cancion.mp3" loop preload="none"></audio>
+  </div>
+
+  <button class="envelope-btn" id="openLetterBtn" type="button" aria-label="Abrir carta">✉</button>
+
+  <div class="modal" id="letterModal">
+    <div class="modal-card">
+      <button class="close-btn" id="closeLetterBtn" type="button">✕</button>
+      <h2>Para My Tiny Ley ✮.𖦹</h2>
+      <div class="letter-body" id="letterContent">Microbia, espero que al momento de leer esto te encuentres bien y, si no lo estás o pasas por un momento difícil y yo no puedo estar para ti, espero que al venir aquí puedas contentarte un poco. Hice este pequeño lugar para nosotros, para que nos recuerdes con cariño y amor; espero que, pase como pase el tiempo, siempre volvamos al mismo lugar y al mismo sentir.
+
+Nada me haría más feliz que seguir contigo y que pienses de manera linda en mí y en nosotros, porque eres la chica más hermosa que mis ojos podrán ver, la dama más preocupada y sincera que conoceré, la persona que me gusta, la chica de mis sueños y la chica que espero ver todos los días en mis realidades. Te amo sin pensarlo, lo hago sin dudarlo, porque sé que soy feliz al hacerlo; soy feliz sabiendo que me quieres, sabiendo que me amas y sabiendo que te preocupas por mí.
+
+Soy feliz manteniendo todo lo bueno que eres, demuestras y das conmigo. No quiero olvidarme de eso nunca, no quiero olvidarme de ti nunca: aunque la vida, la muerte, el destino y las circunstancias puedan separarnos, cada momento, segundo, sentimiento y emoción que he vivido contigo se quedará en la eternidad de mi pensar. También me gustaría que eso fuera para ti. Quiero ser el aire que respires, el viento que mueva tu pelo, el alimento que te deje satisfecha, lo que tus ojos se complazcan en ver y todo lo que necesites; eso quiero ser.
+
+Eres una parte importante de mi vida, eres irreemplazable, inolvidable, a la medida; eres todo lo que necesito, desde el más mínimo detalle de tu cuerpo hasta el más complejo de tus pensamientos. Y la verdad, eso es algo que me contenta porque significa que eres única, única para mí, y por eso y muchas cosas más te amo.
+
+Pasamos a 2027 juntos y espero que sigamos pasando en el tiempo días, meses y años igual; que la chispa que tengamos nunca se apague y, si llega a cambiar, que sea para bien. Eres la chica que quiero en mi vida y con quién quiero estar, nunca lo olvides. Te amo, Tiny; no es una palabra simple: en ella llevo todo lo que siento por ti y todo lo que aún no encuentro cómo expresar. Por eso te lo digo siempre: te amo, te amo con todo, te amo siempre, te amo ✮.𖦹.....</div>
+    </div>
+  </div>
+
+  <div class="modal" id="photoModal">
+    <div class="modal-card">
+      <button class="close-btn" id="closePhotoBtn" type="button">✕</button>
+      <img id="photoModalImg" class="photo-modal-img" src="" alt="Recuerdo" />
+      <div class="photo-modal-nick" id="photoModalNick"></div>
+      <div class="photo-modal-text" id="photoModalText"></div>
+    </div>
+  </div>
+
+  <script>
+    const AUDIO_CONFIG = {
+      file: "cancion.mp3",
+      title: "Every Breath You Take ♥"
+    };
+
+    const APODOS = [
+      "Mi Cosaron", "Mon Cœur", "My Tiny", "Mi Microbia",
+      "Mon Amour", "Mi Ley", "Mi Xaxa", "Muy Dear"
+    ];
+
+    const FOTOS = [
+      { src: "foto1.jpg",  nick: "Mi Cosaron",  text: "Mi corazón late por ti." },
+      { src: "foto2.jpg",  nick: "Mon Cœur",    text: "Contigo cualquier día es especial." },
+      { src: "foto3.jpg",  nick: "My Tiny",     text: "Mi amor, mi risa, mi todo." },
+      { src: "foto4.jpg",  nick: "Mi Microbia", text: "Te quiero más que al WiFi." },
+      { src: "foto5.jpg",  nick: "Mon Amour",   text: "Eres mi paz y mi caos 🌚💕." },
+      { src: "foto6.jpg",  nick: "Mi Ley",      text: "Mi corazón es tuyo." },
+      { src: "foto7.jpg",  nick: "Mi Xaxa",     text: "Contigo me siento en casa (aunque me corran de la mía)." },
+      { src: "foto8.jpg",  nick: "Muy Dear",    text: "Te adoro (aunque a veces me desesperes)." },
+      { src: "foto9.jpg",  nick: "Mon Cœur",    text: "Eres la parte buena de mis días." },
+      { src: "foto10.jpg", nick: "My Tiny",     text: "Me gusta cómo me miras." },
+      { src: "foto11.jpg", nick: "Mi Microbia", text: "Amo tus ojos." },
+      { src: "foto12.jpg", nick: "Mon Amour",   text: "En un mundo de variables eres mi constante." },
+      { src: "foto13.jpg", nick: "Mi Cosaron",  text: "I wolf you." },
+      { src: "foto14.jpg", nick: "Mi Ley",      text: "I want you." },
+      { src: "foto15.jpg", nick: "Mi Xaxa",     text: "I miss you." },
+      { src: "foto16.jpg", nick: "Muy Dear",    text: "I need you." },
+      { src: "foto17.jpg", nick: "Mon Cœur",    text: "My girl." },
+      { src: "foto18.jpg", nick: "My Tiny",     text: "I wanna be yours." },
+      { src: "foto19.jpg", nick: "Mon Amour",   text: "Sacas lo mejor de mí." },
+      { src: "foto20.jpg", nick: "My Tiny Ley", text: "The Lady in My Life." }
+    ];
+
+    const bgAudio = document.getElementById("bgAudio");
+    const musicBtn = document.getElementById("musicBtn");
+    const musicTitle = document.getElementById("musicTitle");
+    bgAudio.src = AUDIO_CONFIG.file;
+    musicTitle.textContent = AUDIO_CONFIG.title;
+
+    async function toggleAudio(forcePlay = false) {
+      if (forcePlay || bgAudio.paused) {
+        try {
+          await bgAudio.play();
+          musicBtn.textContent = "❚❚";
+        } catch {
+          musicBtn.textContent = "▶";
+        }
+      } else {
+        bgAudio.pause();
+        musicBtn.textContent = "▶";
+      }
+    }
+    musicBtn.addEventListener("click", () => toggleAudio(false));
+
+    const introGate = document.getElementById("introGate");
+    const topHeader = document.getElementById("topHeader");
+    document.getElementById("enterBtn").addEventListener("click", (e) => {
+      introGate.classList.add("hidden");
+      topHeader.classList.add("visible");
+      spawnBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 70);
+      toggleAudio(true);
+    });
+
+    const letterModal = document.getElementById("letterModal");
+    const photoModal = document.getElementById("photoModal");
+    document.getElementById("openLetterBtn").addEventListener("click", () => letterModal.classList.add("open"));
+    document.getElementById("closeLetterBtn").addEventListener("click", () => letterModal.classList.remove("open"));
+    document.getElementById("closePhotoBtn").addEventListener("click", () => photoModal.classList.remove("open"));
+    [letterModal, photoModal].forEach((m) => m.addEventListener("click", (e) => {
+      if (e.target === m) m.classList.remove("open");
+    }));
+
+    const world = document.getElementById("world");
+    const photoItems = FOTOS.map((f, i) => {
+      const unit = document.createElement("div");
+      unit.className = "photo-unit";
+
+      const frame = document.createElement("div");
+      frame.className = "photo-frame";
+      const img = document.createElement("img");
+      img.src = f.src;
+      img.alt = f.nick;
+      img.onerror = () => {
+        img.remove();
+        const fb = document.createElement("div");
+        fb.className = "photo-fallback";
+        fb.textContent = `${i + 1}`;
+        frame.appendChild(fb);
+      };
+      frame.appendChild(img);
+
+      const cap = document.createElement("div");
+      cap.className = "photo-caption";
+      cap.textContent = f.text;
+
+      unit.appendChild(frame);
+      unit.appendChild(cap);
+
+      unit.addEventListener("click", (e) => {
+        if (moved) return;
+        e.stopPropagation();
+        document.getElementById("photoModalImg").src = f.src;
+        document.getElementById("photoModalNick").textContent = `${f.nick} · ✮.𖦹`;
+        document.getElementById("photoModalText").textContent = f.text;
+        photoModal.classList.add("open");
+        spawnBurst(e.clientX, e.clientY, 26);
+      });
+
+      world.appendChild(unit);
+
+      const n = FOTOS.length;
+      const y = 1 - (i / (n - 1)) * 1.65;
+      const radiusAtY = Math.sqrt(Math.max(0.05, 1 - y * y));
+      const theta = i * 2.3999632;
+      const r = Math.min(window.innerWidth, window.innerHeight) * 0.62;
+      return {
+        el: unit,
+        x: Math.cos(theta) * radiusAtY * r,
+        y: y * r * 0.72,
+        z: Math.sin(theta) * radiusAtY * r
+      };
+    });
+
+    const nickItems = APODOS.map((name, i) => {
+      const el = document.createElement("div");
+      el.className = "nick-unit";
+      el.textContent = name;
+      world.appendChild(el);
+      const angle = (Math.PI * 2 * i) / APODOS.length;
+      const r = Math.min(window.innerWidth, window.innerHeight) * 0.44;
+      return { el, x: Math.cos(angle) * r, y: Math.sin(angle * 2) * 58, z: Math.sin(angle) * r };
+    });
+
+    // Rotación lenta y controlada
+    const BASE_SPEED = 0.0014;
+    let yaw = 0;
+    let pitch = 0.16;
+    let velYaw = BASE_SPEED;
+    let zoom = 1;
+    let dragging = false;
+    let moved = false;
+    let lastX = 0, lastY = 0;
+    let pinchStartDist = 0, pinchStartZoom = 1;
+
+    const viewport = document.getElementById("viewport");
+    viewport.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      moved = false;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      if (Math.hypot(dx, dy) > 5) moved = true;
+      velYaw = dx * 0.0032;
+      yaw += velYaw;
+      pitch = Math.max(-0.7, Math.min(0.7, pitch + dy * 0.0025));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    window.addEventListener("pointerup", () => { dragging = false; });
+
+    viewport.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      zoom = Math.max(0.55, Math.min(2.1, zoom - e.deltaY * 0.001));
+    }, { passive: false });
+
+    viewport.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 2) {
+        pinchStartDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        pinchStartZoom = zoom;
+      }
+    }, { passive: true });
+
+    viewport.addEventListener("touchmove", (e) => {
+      if (e.touches.length === 2 && pinchStartDist > 0) {
+        const d = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        zoom = Math.max(0.55, Math.min(2.1, pinchStartZoom * (d / pinchStartDist)));
+      }
+    }, { passive: true });
+
+    document.getElementById("zoomIn").addEventListener("click", () => { zoom = Math.min(2.1, zoom + 0.18); });
+    document.getElementById("zoomOut").addEventListener("click", () => { zoom = Math.max(0.55, zoom - 0.18); });
+
+    // Canvas: estrellas + remolino de arena dorada desde la punta del corazón + chispas multicolores
+    const canvas = document.getElementById("fxCanvas");
+    const ctx = canvas.getContext("2d");
+    let stars = [];
+    let sandSwirl = [];
+    let fireworks = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: 170 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.4 + 0.25,
+        a: Math.random(),
+        d: (Math.random() - 0.5) * 0.018
+      }));
+      sandSwirl = Array.from({ length: 220 }, (_, i) => ({
+        t: i / 220,
+        offset: (Math.random() - 0.5) * 26,
+        speed: 0.0018 + Math.random() * 0.0014,
+        size: 1.1 + Math.random() * 1.8,
+        alpha: 0.2 + Math.random() * 0.65
+      }));
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function spawnBurst(x, y, count = 36) {
+      const palette = ["#ffd875", "#ff9ec7", "#c6a4ff", "#8ae6ff", "#ffb36b", "#fff3b0"];
+      for (let i = 0; i < count; i++) {
+        const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.28;
+        const sp = 1.1 + Math.random() * 3.1;
+        fireworks.push({
+          x, y,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp,
+          life: 1,
+          decay: 0.01 + Math.random() * 0.011,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          size: 3.1 + Math.random() * 2.2
+        });
+      }
+    }
+
+    document.getElementById("coreStar").addEventListener("click", (e) => {
+      if (moved) return;
+      e.stopPropagation();
+      spawnBurst(e.clientX, e.clientY, 54);
+      velYaw += 0.008;
+    });
+
+    viewport.addEventListener("click", (e) => {
+      if (moved) return;
+      spawnBurst(e.clientX, e.clientY, 24);
+    });
+
+    setInterval(() => {
+      if (!introGate.classList.contains("hidden")) return;
+      spawnBurst(
+        canvas.width * (0.16 + Math.random() * 0.68),
+        canvas.height * (0.14 + Math.random() * 0.42),
+        22
+      );
+    }, 3400);
+
+    function renderFrame() {
+      if (!dragging) {
+        yaw += velYaw;
+        velYaw = velYaw * 0.975 + BASE_SPEED * 0.025;
+      }
+
+      const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+      const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+
+      const project = (p) => {
+        const x1 = p.x * cosY - p.z * sinY;
+        const z1 = p.x * sinY + p.z * cosY;
+        const y2 = p.y * cosP - z1 * sinP;
+        const z2 = p.y * sinP + z1 * cosP;
+        const depth = 640 / (640 - z2);
+        return { x: x1 * depth * zoom, y: y2 * depth * zoom, z: z2, scale: Math.max(0.35, depth * zoom) };
+      };
+
+      photoItems.forEach((p) => {
+        const pr = project(p);
+        const vis = pr.z > -420 ? 1 : 0.16;
+        p.el.style.transform = `translate3d(${pr.x}px, ${pr.y}px, 0) scale(${pr.scale.toFixed(3)})`;
+        p.el.style.opacity = `${(vis * Math.min(1, 0.45 + (pr.z + 450) / 900)).toFixed(2)}`;
+        p.el.style.zIndex = `${Math.round(500 + pr.z)}`;
+      });
+
+      nickItems.forEach((n) => {
+        const pr = project(n);
+        n.el.style.transform = `translate(-50%, -50%) translate3d(${pr.x}px, ${pr.y}px, 0) scale(${Math.max(0.55, pr.scale * 0.9).toFixed(3)})`;
+        n.el.style.opacity = `${Math.max(0.2, Math.min(0.95, 0.45 + (pr.z + 400) / 800)).toFixed(2)}`;
+        n.el.style.zIndex = `${Math.round(480 + pr.z)}`;
+      });
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (const s of stars) {
+        s.a += s.d;
+        if (s.a < 0.15 || s.a > 1) s.d *= -1;
+        ctx.globalAlpha = s.a;
+        ctx.fillStyle = "#fff5d6";
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Remolino de arena dorada naciendo desde la punta inferior del corazón
+      const cx = canvas.width * 0.5;
+      const cy = canvas.height * 0.52;
+      const tipY = cy + 62 * zoom;
+      const maxRadius = Math.min(canvas.width, canvas.height) * 0.62 * zoom;
+
+      for (const p of sandSwirl) {
+        p.t = (p.t + p.speed + velYaw * 0.12) % 1;
+        const spiralAngle = p.t * Math.PI * 5.2 + yaw * 0.8;
+        const rad = (0.06 + Math.pow(p.t, 0.88) * 0.94) * maxRadius;
+        const px = cx + Math.cos(spiralAngle) * rad + Math.sin(p.t * 12) * p.offset * 0.25;
+        const py = tipY + Math.sin(spiralAngle) * rad * 0.36 + (p.t - 0.35) * 48 * zoom;
+        const fade = Math.sin(p.t * Math.PI);
+        ctx.globalAlpha = p.alpha * fade * 0.72;
+        ctx.fillStyle = p.t < 0.35 ? "#fff2bf" : "#f5be4a";
+        ctx.beginPath();
+        ctx.arc(px, py, p.size * Math.max(0.8, zoom * 0.9), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Chispas multicolores con tamaño controlado al expandirse
+      fireworks = fireworks.filter((f) => f.life > 0);
+      for (const f of fireworks) {
+        f.x += f.vx;
+        f.y += f.vy;
+        f.vx *= 0.986;
+        f.vy = f.vy * 0.986 + 0.025;
+        f.life -= f.decay;
+        const currentSize = Math.max(2.1, f.size * (0.55 + f.life * 0.45));
+        ctx.globalAlpha = Math.max(0, f.life);
+        ctx.fillStyle = f.color;
+        ctx.shadowColor = f.color;
+        ctx.shadowBlur = 9;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, currentSize, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1;
+
+      requestAnimationFrame(renderFrame);
+    }
+    renderFrame();
+  </script>
+</body>
+</html>
