@@ -12,7 +12,7 @@
       --bg-void: #030208;
       --gold-bright: #fff2c2;
       --gold: #f5b942;
-      --glass: rgba(10, 8, 20, 0.76);
+      --glass: rgba(10, 8, 20, 0.78);
       --border: rgba(255, 214, 128, 0.36);
     }
 
@@ -119,7 +119,7 @@
       position: fixed;
       inset: 0;
       z-index: 3;
-      perspective: 1100px;
+      perspective: 1200px;
       cursor: grab;
     }
 
@@ -135,50 +135,53 @@
       will-change: transform;
     }
 
-    /* Ancla central ✮.𖦹 sobre el corazón de arena */
+    /* Centro ✮.𖦹 abrazado por el corazón de arena */
     .core-glyph-anchor {
       position: fixed;
       left: 50%;
-      top: 50%;
+      top: 52%;
       transform: translate(-50%, -56%);
       z-index: 4;
       pointer-events: auto;
       cursor: pointer;
-      padding: 10px 16px;
+      padding: 12px 18px;
       border-radius: 999px;
-      background: radial-gradient(circle, rgba(255, 224, 130, 0.16), transparent 72%);
+      background: radial-gradient(circle, rgba(255, 226, 138, 0.22), rgba(245, 185, 66, 0.05) 62%, transparent 78%);
     }
 
     .core-symbol {
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       color: #fffbe6;
-      text-shadow: 0 0 16px #ffd875, 0 0 34px rgba(245, 185, 66, 0.85);
+      text-shadow: 0 0 18px #ffd875, 0 0 36px rgba(245, 185, 66, 0.9);
       letter-spacing: 2px;
     }
 
+    /* Rectángulos más amplios y fáciles de tocar */
     .photo-unit {
       position: absolute;
       left: 0;
       top: 0;
-      width: 78px;
-      margin-left: -39px;
-      margin-top: -32px;
+      width: 102px;
+      margin-left: -51px;
+      margin-top: -40px;
+      padding: 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       cursor: pointer;
       will-change: transform, opacity;
+      touch-action: manipulation;
     }
 
     .photo-frame {
-      width: 54px;
-      height: 40px;
-      border-radius: 7px;
+      width: 78px;
+      height: 52px;
+      border-radius: 9px;
       overflow: hidden;
-      border: 1px solid rgba(255, 224, 150, 0.65);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.72), 0 0 10px rgba(245, 185, 66, 0.18);
-      background: rgba(16, 11, 28, 0.92);
+      border: 1.1px solid rgba(255, 224, 150, 0.72);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.75), 0 0 12px rgba(245, 185, 66, 0.22);
+      background: rgba(16, 11, 28, 0.94);
     }
 
     .photo-frame img {
@@ -193,20 +196,21 @@
       height: 100%;
       display: grid;
       place-items: center;
-      font-size: 0.62rem;
+      font-size: 0.74rem;
+      font-weight: 600;
       color: #ffe8b0;
     }
 
     .photo-caption {
-      font-size: 0.5rem;
-      line-height: 1.12;
+      font-size: 0.56rem;
+      line-height: 1.15;
       text-align: center;
-      color: #fff3d1;
-      text-shadow: 0 1px 5px #000;
-      max-width: 86px;
-      background: rgba(6, 4, 14, 0.62);
-      padding: 1.5px 4px;
-      border-radius: 5px;
+      color: #fff5d6;
+      text-shadow: 0 1px 6px #000;
+      max-width: 104px;
+      background: rgba(6, 4, 14, 0.68);
+      padding: 2px 5px;
+      border-radius: 6px;
       pointer-events: none;
     }
 
@@ -215,9 +219,9 @@
       left: 0;
       top: 0;
       transform: translate(-50%, -50%);
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.6rem;
+      font-size: 0.62rem;
       color: #ffe9b3;
       white-space: nowrap;
       background: rgba(12, 9, 24, 0.56);
@@ -399,443 +403,4 @@
   </div>
 
   <main class="galaxy-viewport" id="viewport">
-    <div class="galaxy-world" id="world"></div>
-  </main>
-
-  <div class="zoom-controls">
-    <button class="zoom-btn" id="zoomIn" type="button" aria-label="Acercar">+</button>
-    <button class="zoom-btn" id="zoomOut" type="button" aria-label="Alejar">−</button>
-  </div>
-
-  <div class="music-bar">
-    <button class="music-btn" id="musicBtn" type="button">▶</button>
-    <div class="music-title" id="musicTitle">Every Breath You Take ♥</div>
-    <audio id="bgAudio" src="cancion.mp3" loop preload="none"></audio>
-  </div>
-
-  <button class="envelope-btn" id="openLetterBtn" type="button" aria-label="Abrir carta">✉</button>
-
-  <div class="modal" id="letterModal">
-    <div class="modal-card">
-      <button class="close-btn" id="closeLetterBtn" type="button">✕</button>
-      <h2>Para My Tiny Ley ✮.𖦹</h2>
-      <div class="letter-body" id="letterContent">Microbia, espero que al momento de leer esto te encuentres bien y, si no lo estás o pasas por un momento difícil y yo no puedo estar para ti, espero que al venir aquí puedas contentarte un poco. Hice este pequeño lugar para nosotros, para que nos recuerdes con cariño y amor; espero que, pase como pase el tiempo, siempre volvamos al mismo lugar y al mismo sentir.
-
-Nada me haría más feliz que seguir contigo y que pienses de manera linda en mí y en nosotros, porque eres la chica más hermosa que mis ojos podrán ver, la dama más preocupada y sincera que conoceré, la persona que me gusta, la chica de mis sueños y la chica que espero ver todos los días en mis realidades. Te amo sin pensarlo, lo hago sin dudarlo, porque sé que soy feliz al hacerlo; soy feliz sabiendo que me quieres, sabiendo que me amas y sabiendo que te preocupas por mí.
-
-Soy feliz manteniendo todo lo bueno que eres, demuestras y das conmigo. No quiero olvidarme de eso nunca, no quiero olvidarme de ti nunca: aunque la vida, la muerte, el destino y las circunstancias puedan separarnos, cada momento, segundo, sentimiento y emoción que he vivido contigo se quedará en la eternidad de mi pensar. También me gustaría que eso fuera para ti. Quiero ser el aire que respires, el viento que mueva tu pelo, el alimento que te deje satisfecha, lo que tus ojos se complazcan en ver y todo lo que necesites; eso quiero ser.
-
-Eres una parte importante de mi vida, eres irreemplazable, inolvidable, a la medida; eres todo lo que necesito, desde el más mínimo detalle de tu cuerpo hasta el más complejo de tus pensamientos. Y la verdad, eso es algo que me contenta porque significa que eres única, única para mí, y por eso y muchas cosas más te amo.
-
-Pasamos a 2027 juntos y espero que sigamos pasando en el tiempo días, meses y años igual; que la chispa que tengamos nunca se apague y, si llega a cambiar, que sea para bien. Eres la chica que quiero en mi vida y con quién quiero estar, nunca lo olvides. Te amo, Tiny; no es una palabra simple: en ella llevo todo lo que siento por ti y todo lo que aún no encuentro cómo expresar. Por eso te lo digo siempre: te amo, te amo con todo, te amo siempre, te amo ✮.𖦹.....</div>
-    </div>
-  </div>
-
-  <div class="modal" id="photoModal">
-    <div class="modal-card">
-      <button class="close-btn" id="closePhotoBtn" type="button">✕</button>
-      <img id="photoModalImg" class="photo-modal-img" src="" alt="Recuerdo" />
-      <div class="photo-modal-nick" id="photoModalNick"></div>
-      <div class="photo-modal-text" id="photoModalText"></div>
-    </div>
-  </div>
-
-  <script>
-    const AUDIO_CONFIG = {
-      file: "cancion.mp3",
-      title: "Every Breath You Take ♥"
-    };
-
-    const APODOS = [
-      "Mi Cosaron", "Mon Cœur", "My Tiny", "Mi Microbia",
-      "Mon Amour", "Mi Ley", "Mi Xaxa", "Muy Dear"
-    ];
-
-    const FOTOS = [
-      { src: "foto1.jpg",  nick: "Mi Cosaron",  text: "Mi corazón late por ti." },
-      { src: "foto2.jpg",  nick: "Mon Cœur",    text: "Contigo cualquier día es especial." },
-      { src: "foto3.jpg",  nick: "My Tiny",     text: "Mi amor, mi risa, mi todo." },
-      { src: "foto4.jpg",  nick: "Mi Microbia", text: "Te quiero más que al WiFi." },
-      { src: "foto5.jpg",  nick: "Mon Amour",   text: "Eres mi paz y mi caos 🌚💕." },
-      { src: "foto6.jpg",  nick: "Mi Ley",      text: "Mi corazón es tuyo." },
-      { src: "foto7.jpg",  nick: "Mi Xaxa",     text: "Contigo me siento en casa (aunque me corran de la mía)." },
-      { src: "foto8.jpg",  nick: "Muy Dear",    text: "Te adoro (aunque a veces me desesperes)." },
-      { src: "foto9.jpg",  nick: "Mon Cœur",    text: "Eres la parte buena de mis días." },
-      { src: "foto10.jpg", nick: "My Tiny",     text: "Me gusta cómo me miras." },
-      { src: "foto11.jpg", nick: "Mi Microbia", text: "Amo tus ojos." },
-      { src: "foto12.jpg", nick: "Mon Amour",   text: "En un mundo de variables eres mi constante." },
-      { src: "foto13.jpg", nick: "Mi Cosaron",  text: "I wolf you." },
-      { src: "foto14.jpg", nick: "Mi Ley",      text: "I want you." },
-      { src: "foto15.jpg", nick: "Mi Xaxa",     text: "I miss you." },
-      { src: "foto16.jpg", nick: "Muy Dear",    text: "I need you." },
-      { src: "foto17.jpg", nick: "Mon Cœur",    text: "My girl." },
-      { src: "foto18.jpg", nick: "My Tiny",     text: "I wanna be yours." },
-      { src: "foto19.jpg", nick: "Mon Amour",   text: "Sacas lo mejor de mí." },
-      { src: "foto20.jpg", nick: "My Tiny Ley", text: "The Lady in My Life." }
-    ];
-
-    const bgAudio = document.getElementById("bgAudio");
-    const musicBtn = document.getElementById("musicBtn");
-    const musicTitle = document.getElementById("musicTitle");
-    bgAudio.src = AUDIO_CONFIG.file;
-    musicTitle.textContent = AUDIO_CONFIG.title;
-
-    async function toggleAudio(forcePlay = false) {
-      if (forcePlay || bgAudio.paused) {
-        try {
-          await bgAudio.play();
-          musicBtn.textContent = "❚❚";
-        } catch {
-          musicBtn.textContent = "▶";
-        }
-      } else {
-        bgAudio.pause();
-        musicBtn.textContent = "▶";
-      }
-    }
-    musicBtn.addEventListener("click", () => toggleAudio(false));
-
-    const introGate = document.getElementById("introGate");
-    const topHeader = document.getElementById("topHeader");
-    document.getElementById("enterBtn").addEventListener("click", (e) => {
-      introGate.classList.add("hidden");
-      topHeader.classList.add("visible");
-      spawnBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 64);
-      toggleAudio(true);
-    });
-
-    const letterModal = document.getElementById("letterModal");
-    const photoModal = document.getElementById("photoModal");
-    document.getElementById("openLetterBtn").addEventListener("click", () => letterModal.classList.add("open"));
-    document.getElementById("closeLetterBtn").addEventListener("click", () => letterModal.classList.remove("open"));
-    document.getElementById("closePhotoBtn").addEventListener("click", () => photoModal.classList.remove("open"));
-    [letterModal, photoModal].forEach((m) => m.addEventListener("click", (e) => {
-      if (e.target === m) m.classList.remove("open");
-    }));
-
-    const world = document.getElementById("world");
-    const baseRadius = Math.min(window.innerWidth, window.innerHeight) * 0.72;
-
-    const photoItems = FOTOS.map((f, i) => {
-      const unit = document.createElement("div");
-      unit.className = "photo-unit";
-
-      const frame = document.createElement("div");
-      frame.className = "photo-frame";
-      const img = document.createElement("img");
-      img.src = f.src;
-      img.alt = f.nick;
-      img.onerror = () => {
-        img.remove();
-        const fb = document.createElement("div");
-        fb.className = "photo-fallback";
-        fb.textContent = `${i + 1}`;
-        frame.appendChild(fb);
-      };
-      frame.appendChild(img);
-
-      const cap = document.createElement("div");
-      cap.className = "photo-caption";
-      cap.textContent = f.text;
-
-      unit.appendChild(frame);
-      unit.appendChild(cap);
-
-      unit.addEventListener("click", (e) => {
-        if (moved) return;
-        e.stopPropagation();
-        document.getElementById("photoModalImg").src = f.src;
-        document.getElementById("photoModalNick").textContent = `${f.nick} · ✮.𖦹`;
-        document.getElementById("photoModalText").textContent = f.text;
-        photoModal.classList.add("open");
-        spawnBurst(e.clientX, e.clientY, 24);
-      });
-
-      world.appendChild(unit);
-
-      const n = FOTOS.length;
-      const y = 1 - (i / (n - 1)) * 1.7;
-      const rXZ = Math.sqrt(Math.max(0.18, 1 - y * y));
-      const theta = i * 2.3999632;
-      return {
-        el: unit,
-        x: Math.cos(theta) * rXZ * baseRadius,
-        y: y * baseRadius * 0.68,
-        z: Math.sin(theta) * rXZ * baseRadius
-      };
-    });
-
-    const nickItems = APODOS.map((name, i) => {
-      const el = document.createElement("div");
-      el.className = "nick-unit";
-      el.textContent = name;
-      world.appendChild(el);
-      const angle = (Math.PI * 2 * i) / APODOS.length;
-      const r = baseRadius * 0.62;
-      return { el, x: Math.cos(angle) * r, y: Math.sin(angle * 2) * 46, z: Math.sin(angle) * r };
-    });
-
-    const BASE_SPEED = 0.0011;
-    let yaw = 0;
-    let pitch = 0.14;
-    let velYaw = BASE_SPEED;
-    let zoom = 0.92;
-    let dragging = false;
-    let moved = false;
-    let lastX = 0, lastY = 0;
-    let pinchStartDist = 0, pinchStartZoom = 0.92;
-
-    const viewport = document.getElementById("viewport");
-    viewport.addEventListener("pointerdown", (e) => {
-      dragging = true;
-      moved = false;
-      lastX = e.clientX;
-      lastY = e.clientY;
-    });
-    window.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      if (Math.hypot(dx, dy) > 5) moved = true;
-      velYaw = dx * 0.0028;
-      yaw += velYaw;
-      pitch = Math.max(-0.65, Math.min(0.65, pitch + dy * 0.0022));
-      lastX = e.clientX;
-      lastY = e.clientY;
-    });
-    window.addEventListener("pointerup", () => { dragging = false; });
-
-    viewport.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      zoom = Math.max(0.55, Math.min(1.65, zoom - e.deltaY * 0.0009));
-    }, { passive: false });
-
-    viewport.addEventListener("touchstart", (e) => {
-      if (e.touches.length === 2) {
-        pinchStartDist = Math.hypot(
-          e.touches[0].clientX - e.touches[1].clientX,
-          e.touches[0].clientY - e.touches[1].clientY
-        );
-        pinchStartZoom = zoom;
-      }
-    }, { passive: true });
-
-    viewport.addEventListener("touchmove", (e) => {
-      if (e.touches.length === 2 && pinchStartDist > 0) {
-        const d = Math.hypot(
-          e.touches[0].clientX - e.touches[1].clientX,
-          e.touches[0].clientY - e.touches[1].clientY
-        );
-        zoom = Math.max(0.55, Math.min(1.65, pinchStartZoom * (d / pinchStartDist)));
-      }
-    }, { passive: true });
-
-    document.getElementById("zoomIn").addEventListener("click", () => { zoom = Math.min(1.65, zoom + 0.14); });
-    document.getElementById("zoomOut").addEventListener("click", () => { zoom = Math.max(0.55, zoom - 0.14); });
-
-    // Corazón paramétrico de arena mágica + remolino desde la raíz + chispas ágiles
-    const canvas = document.getElementById("fxCanvas");
-    const ctx = canvas.getContext("2d");
-    let stars = [];
-    let heartSand = [];
-    let rootSwirl = [];
-    let sparks = [];
-
-    function heartPoint(t, scale) {
-      const x = 16 * Math.pow(Math.sin(t), 3);
-      const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-      return { x: x * scale, y: y * scale };
-    }
-
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      stars = Array.from({ length: 150 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 1.3 + 0.25,
-        a: Math.random(),
-        d: (Math.random() - 0.5) * 0.016
-      }));
-
-      heartSand = Array.from({ length: 340 }, (_, i) => {
-        const t = (i / 340) * Math.PI * 2;
-        const shell = Math.random() < 0.72 ? 0.94 + Math.random() * 0.08 : Math.random() * 0.85;
-        return {
-          t,
-          shell,
-          drift: (Math.random() - 0.5) * 0.04,
-          size: 0.9 + Math.random() * 1.7,
-          phase: Math.random() * Math.PI * 2,
-          warm: Math.random()
-        };
-      });
-
-      rootSwirl = Array.from({ length: 240 }, (_, i) => ({
-        u: i / 240,
-        speed: 0.0014 + Math.random() * 0.0012,
-        spread: (Math.random() - 0.5) * 28,
-        size: 1.0 + Math.random() * 1.7,
-        alpha: 0.25 + Math.random() * 0.65
-      }));
-    }
-    window.addEventListener("resize", resize);
-    resize();
-
-    function spawnBurst(x, y, count = 32) {
-      const palette = ["#ffd875", "#ff9ec7", "#c6a4ff", "#8ae6ff", "#ffb36b", "#fff3b0"];
-      for (let i = 0; i < count; i++) {
-        const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.26;
-        const sp = 1.2 + Math.random() * 2.9;
-        sparks.push({
-          x, y,
-          vx: Math.cos(a) * sp,
-          vy: Math.sin(a) * sp,
-          life: 1,
-          decay: 0.011 + Math.random() * 0.011,
-          color: palette[Math.floor(Math.random() * palette.length)],
-          size: 2.8 + Math.random() * 1.8
-        });
-      }
-    }
-
-    document.getElementById("coreAnchor").addEventListener("click", (e) => {
-      e.stopPropagation();
-      spawnBurst(e.clientX, e.clientY, 44);
-      velYaw += 0.006;
-    });
-
-    viewport.addEventListener("click", (e) => {
-      if (moved) return;
-      spawnBurst(e.clientX, e.clientY, 20);
-    });
-
-    setInterval(() => {
-      if (!introGate.classList.contains("hidden")) return;
-      spawnBurst(
-        canvas.width * (0.18 + Math.random() * 0.64),
-        canvas.height * (0.15 + Math.random() * 0.38),
-        18
-      );
-    }, 3600);
-
-    let time = 0;
-    function renderFrame() {
-      time += 0.025;
-      if (!dragging) {
-        yaw += velYaw;
-        velYaw = velYaw * 0.975 + BASE_SPEED * 0.025;
-      }
-
-      const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
-      const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
-
-      const project = (p) => {
-        const x1 = p.x * cosY - p.z * sinY;
-        const z1 = p.x * sinY + p.z * cosY;
-        const y2 = p.y * cosP - z1 * sinP;
-        const z2 = p.y * sinP + z1 * cosP;
-        const depth = 760 / (760 - z2 * 0.55);
-        const sc = Math.max(0.46, Math.min(0.94, depth * zoom * 0.72));
-        return { x: x1 * depth * zoom, y: y2 * depth * zoom, z: z2, scale: sc };
-      };
-
-      photoItems.forEach((p) => {
-        const pr = project(p);
-        const vis = pr.z > -460 ? 1 : 0.18;
-        p.el.style.transform = `translate3d(${pr.x}px, ${pr.y}px, 0) scale(${pr.scale.toFixed(3)})`;
-        p.el.style.opacity = `${(vis * Math.min(1, 0.45 + (pr.z + 480) / 960)).toFixed(2)}`;
-        p.el.style.zIndex = `${Math.round(500 + pr.z)}`;
-      });
-
-      nickItems.forEach((n) => {
-        const pr = project(n);
-        n.el.style.transform = `translate(-50%, -50%) translate3d(${pr.x}px, ${pr.y}px, 0) scale(${Math.max(0.55, pr.scale * 0.88).toFixed(3)})`;
-        n.el.style.opacity = `${Math.max(0.22, Math.min(0.92, 0.45 + (pr.z + 420) / 840)).toFixed(2)}`;
-        n.el.style.zIndex = `${Math.round(480 + pr.z)}`;
-      });
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // Estrellas
-      for (const s of stars) {
-        s.a += s.d;
-        if (s.a < 0.14 || s.a > 1) s.d *= -1;
-        ctx.globalAlpha = s.a;
-        ctx.fillStyle = "#fff5d6";
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      const cx = canvas.width * 0.5;
-      const cy = canvas.height * 0.5;
-      const heartScale = Math.min(canvas.width, canvas.height) * 0.0115 * Math.max(0.75, Math.min(1.2, zoom));
-
-      // Halo suave del núcleo
-      const glow = ctx.createRadialGradient(cx, cy, 8, cx, cy, heartScale * 22);
-      glow.addColorStop(0, "rgba(255, 224, 130, 0.24)");
-      glow.addColorStop(0.55, "rgba(245, 185, 66, 0.08)");
-      glow.addColorStop(1, "rgba(245, 185, 66, 0)");
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(cx, cy, heartScale * 22, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Remolino de arena desde la raíz inferior del corazón
-      const tip = heartPoint(Math.PI, heartScale);
-      const rootX = cx + tip.x;
-      const rootY = cy + tip.y;
-      const maxSwirl = Math.min(canvas.width, canvas.height) * 0.56 * zoom;
-
-      for (const r of rootSwirl) {
-        r.u = (r.u + r.speed + velYaw * 0.08) % 1;
-        const angle = r.u * Math.PI * 5.6 + time * 0.22;
-        const rad = (0.04 + Math.pow(r.u, 0.85) * 0.96) * maxSwirl;
-        const px = cx + Math.cos(angle) * rad * 0.82 + (rootX - cx) * (1 - r.u) * 0.45;
-        const py = rootY + Math.sin(angle) * rad * 0.34 + (r.u - 0.3) * 44;
-        const fade = Math.sin(r.u * Math.PI);
-        ctx.globalAlpha = r.alpha * fade * 0.68;
-        ctx.fillStyle = r.u < 0.3 ? "#fff3c4" : "#f5bf4c";
-        ctx.beginPath();
-        ctx.arc(px, py, r.size, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Corazón central de arena mágica
-      for (const h of heartSand) {
-        const pt = heartPoint(h.t + Math.sin(time + h.phase) * 0.012, heartScale * h.shell);
-        const px = cx + pt.x + Math.cos(time * 1.4 + h.phase) * 1.4;
-        const py = cy + pt.y + Math.sin(time * 1.4 + h.phase) * 1.4;
-        const twinkle = 0.55 + 0.45 * Math.sin(time * 2.4 + h.phase);
-        ctx.globalAlpha = twinkle * (h.shell > 0.9 ? 0.95 : 0.42);
-        ctx.fillStyle = h.warm > 0.78 ? "#ffe7a3" : h.warm > 0.2 ? "#ffd166" : "#ffbe73";
-        ctx.beginPath();
-        ctx.arc(px, py, h.size, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Chispas ágiles multicolores
-      sparks = sparks.filter((f) => f.life > 0);
-      for (const f of sparks) {
-        f.x += f.vx;
-        f.y += f.vy;
-        f.vx *= 0.985;
-        f.vy = f.vy * 0.985 + 0.022;
-        f.life -= f.decay;
-        const sz = Math.max(2.1, f.size * (0.6 + f.life * 0.4));
-        ctx.globalAlpha = Math.max(0, f.life);
-        ctx.fillStyle = f.color;
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, sz, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-
-      requestAnimationFrame(renderFrame);
-    }
-    renderFrame();
-  </script>
-</body>
-</html>
+    <div
