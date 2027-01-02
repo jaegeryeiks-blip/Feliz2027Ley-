@@ -147,25 +147,24 @@
       will-change: transform;
     }
 
-    .core-glyph-anchor {
-      position: fixed;
-      left: 50%;
-      top: 52%;
-      transform: translate(-50%, -56%) scale(1);
-      transform-origin: center center;
-      z-index: 4;
+    .core-glyph-3d {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translate(-50%, -50%);
       pointer-events: auto;
       cursor: pointer;
-      padding: 12px 18px;
+      padding: 10px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 226, 138, 0.45);
-      background: radial-gradient(circle, rgba(255, 226, 138, 0.25), rgba(245, 185, 66, 0.06) 62%, transparent 78%);
+      border: 1px solid rgba(255, 226, 138, 0.5);
+      background: radial-gradient(circle, rgba(255, 226, 138, 0.28), rgba(245, 185, 66, 0.06) 65%, transparent 80%);
       box-shadow: var(--edge-glow);
-      will-change: transform;
+      will-change: transform, opacity;
+      white-space: nowrap;
     }
 
     .core-symbol {
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       color: #fffbe6;
       text-shadow: 0 0 18px #ffd875, 0 0 36px rgba(245, 185, 66, 0.95);
       letter-spacing: 2px;
@@ -421,12 +420,12 @@
     <div class="top-glyph">✮.𖦹</div>
   </header>
 
-  <div class="core-glyph-anchor" id="coreAnchor" title="Destellos">
-    <span class="core-symbol">✮.𖦹</span>
-  </div>
-
   <main class="galaxy-viewport" id="viewport">
-    <div class="galaxy-world" id="world"></div>
+    <div class="galaxy-world" id="world">
+      <div class="core-glyph-3d" id="coreAnchor" title="Destellos">
+        <span class="core-symbol">✮.𖦹</span>
+      </div>
+    </div>
   </main>
 
   <div class="zoom-controls">
@@ -617,7 +616,7 @@ Pasamos a 2027 juntos y espero que sigamos pasando en el tiempo días, meses y a
       return { el, x: Math.cos(angle) * r, y: Math.sin(angle * 2) * 52, z: Math.sin(angle) * r };
     });
 
-    // Velocidad más viva + rotación 360° libre en pitch/yaw sin topes
+    // Rotación 360° libre sin topes + velocidad viva
     const BASE_SPEED = 0.0024;
     const MAX_VEL = 0.018;
     let yaw = 0;
@@ -688,7 +687,7 @@ Pasamos a 2027 juntos y espero que sigamos pasando en el tiempo días, meses y a
     const ctx = canvas.getContext("2d");
     let stars = [];
     let bgGlyphs = [];
-    let heartSand = [];
+    let heart3D = [];
     let rootSwirl = [];
     let sparks = [];
 
@@ -720,13 +719,21 @@ Pasamos a 2027 juntos y espero que sigamos pasando en el tiempo días, meses y a
         vy: -0.12 - Math.random() * 0.14
       }));
 
-      heartSand = Array.from({ length: 360 }, (_, i) => {
-        const t = (i / 360) * Math.PI * 2;
-        const shell = Math.random() < 0.78 ? 0.96 + Math.random() * 0.07 : 0.86 + Math.random() * 0.1;
+      // Corazón volumétrico en 3D (con capas en Z para verse desde todos los ángulos)
+      const baseH = Math.min(canvas.width, canvas.height) * 0.0112;
+      heart3D = Array.from({ length: 520 }, (_, i) => {
+        const t = (i / 520) * Math.PI * 2;
+        const shell = Math.random() < 0.72 ? 0.95 + Math.random() * 0.08 : 0.65 + Math.random() * 0.3;
+        const pt = heartPoint(t, baseH * shell);
+        const thickness = (1 - Math.abs(Math.sin(t * 0.5)) * 0.35) * baseH * 8.5;
+        const z = (Math.random() - 0.5) * 2 * thickness * (0.45 + Math.random() * 0.55);
         return {
+          x: pt.x,
+          y: pt.y - 6,
+          z,
           t,
           shell,
-          size: 0.95 + Math.random() * 1.65,
+          size: 0.95 + Math.random() * 1.6,
           phase: Math.random() * Math.PI * 2,
           warm: Math.random()
         };
@@ -799,7 +806,7 @@ Pasamos a 2027 juntos y espero que sigamos pasando en el tiempo días, meses y a
         const z2 = p.y * sinP + z1 * cosP;
         const depth = 820 / (820 - z2 * 0.5);
         const sc = Math.max(0.54, Math.min(0.96, depth * zoom * 0.78));
-        return { x: x1 * depth * zoom, y: y2 * depth * zoom, z: z2, scale: sc };
+        return { x: x1 * depth * zoom, y: y2 * depth * zoom, z: z2, depth, scale: sc };
       };
 
       photoItems.forEach((p) => {
@@ -817,11 +824,16 @@ Pasamos a 2027 juntos y espero que sigamos pasando en el tiempo días, meses y a
         n.el.style.zIndex = `${Math.round(480 + pr.z)}`;
       });
 
+      // Núcleo ✮.𖦹 en 3D rotando con la escena
+      const corePr = project({ x: 0, y: -6, z: 0 });
+      const coreScale = Math.max(0.52, Math.min(1.65, corePr.depth * zoom * 0.92));
+      const coreFade = Math.max(0.38, Math.min(1, 0.72 + corePr.z / 520));
+      coreAnchor.style.transform = `translate(-50%, -50%) translate3d(${corePr.x}px, ${corePr.y}px, 0) scale(${coreScale.toFixed(3)})`;
+      coreAnchor.style.opacity = coreFade.toFixed(2);
+      coreAnchor.style.zIndex = `${Math.round(500 + corePr.z)}`;
+
       const cx = canvas.width * 0.5;
       const cy = canvas.height * 0.52;
-      const heartScale = Math.min(canvas.width, canvas.height) * 0.0112 * zoom;
-      const anchorScale = Math.max(0.65, Math.min(1.55, zoom));
-      coreAnchor.style.transform = `translate(-50%, -56%) scale(${anchorScale.toFixed(3)})`;
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -854,44 +866,56 @@ Pasamos a 2027 juntos y espero que sigamos pasando en el tiempo días, meses y a
         ctx.fillText(g.glyph, gx, gy);
       }
 
-      const glow = ctx.createRadialGradient(cx, cy - 6 * zoom, 10 * zoom, cx, cy - 6 * zoom, heartScale * 20);
-      glow.addColorStop(0, "rgba(255, 224, 130, 0.25)");
+      // Halo 3D del núcleo
+      const glowRadius = Math.min(canvas.width, canvas.height) * 0.22 * coreScale;
+      const glow = ctx.createRadialGradient(cx + corePr.x, cy + corePr.y, 6, cx + corePr.x, cy + corePr.y, glowRadius);
+      glow.addColorStop(0, "rgba(255, 224, 130, 0.26)");
       glow.addColorStop(0.6, "rgba(245, 185, 66, 0.08)");
       glow.addColorStop(1, "rgba(245, 185, 66, 0)");
-      ctx.globalAlpha = 1;
+      ctx.globalAlpha = coreFade;
       ctx.fillStyle = glow;
       ctx.beginPath();
-      ctx.arc(cx, cy - 6 * zoom, heartScale * 20, 0, Math.PI * 2);
+      ctx.arc(cx + corePr.x, cy + corePr.y, glowRadius, 0, Math.PI * 2);
       ctx.fill();
 
-      const tip = heartPoint(Math.PI, heartScale);
-      const rootX = cx + tip.x;
-      const rootY = cy + tip.y - 6 * zoom;
-      const maxSwirl = Math.min(canvas.width, canvas.height) * 0.56 * zoom;
+      // Corazón 3D ordenado por profundidad (de atrás hacia adelante)
+      const projectedHeart = heart3D.map((h) => {
+        const jitterX = Math.cos(time * 1.2 + h.phase) * 1.1;
+        const jitterY = Math.sin(time * 1.2 + h.phase) * 1.1;
+        const pr = project({ x: h.x + jitterX, y: h.y + jitterY, z: h.z });
+        return { h, pr };
+      }).sort((a, b) => a.pr.z - b.pr.z);
+
+      for (const { h, pr } of projectedHeart) {
+        const twinkle = 0.52 + 0.48 * Math.sin(time * 2.1 + h.phase);
+        const depthFade = Math.max(0.24, Math.min(1, 0.68 + pr.z / 320));
+        ctx.globalAlpha = twinkle * depthFade * (h.shell > 0.95 ? 0.95 : 0.48);
+        ctx.fillStyle = h.warm > 0.84 ? "#ffaad4" : h.warm > 0.72 ? "#cfa8ff" : h.warm > 0.22 ? "#ffd166" : "#93ecff";
+        ctx.beginPath();
+        ctx.arc(cx + pr.x, cy + pr.y, h.size * Math.max(0.65, Math.min(1.8, pr.depth * zoom * 0.95)), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Remolino 3D naciendo desde la raíz inferior del corazón
+      const tipBase = heartPoint(Math.PI, Math.min(canvas.width, canvas.height) * 0.0112);
+      const tipPr = project({ x: tipBase.x, y: tipBase.y - 6, z: 0 });
+      const maxSwirl = Math.min(canvas.width, canvas.height) * 0.52 * zoom;
 
       for (const r of rootSwirl) {
         r.u = (r.u + r.speed) % 1;
         const angle = r.u * Math.PI * 5.2 + time * 0.24;
         const rad = (0.06 + Math.pow(r.u, 0.86) * 0.94) * maxSwirl;
-        const px = cx + Math.cos(angle) * rad * 0.84 + (rootX - cx) * (1 - r.u) * 0.4;
-        const py = rootY + Math.sin(angle) * rad * 0.34 + (r.u - 0.3) * 38 * zoom;
+        const sx = Math.cos(angle) * rad * 0.84;
+        const sz = Math.sin(angle) * rad * 0.48;
+        const sy = (r.u - 0.35) * 44 * zoom;
+        const sPr = project({ x: tipBase.x + sx * 0.35, y: tipBase.y + sy * 0.35, z: sz * 0.35 });
+        const px = cx + tipPr.x * (1 - r.u) + (cx + sPr.x) * r.u * 0.45 + Math.cos(angle) * rad * 0.55;
+        const py = cy + tipPr.y + Math.sin(angle) * rad * 0.26 + sy;
         const fade = Math.sin(r.u * Math.PI);
-        ctx.globalAlpha = r.alpha * fade * 0.74;
+        ctx.globalAlpha = r.alpha * fade * 0.72;
         ctx.fillStyle = r.color;
         ctx.beginPath();
-        ctx.arc(px, py, r.size * Math.max(0.8, Math.min(1.6, zoom)), 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      for (const h of heartSand) {
-        const pt = heartPoint(h.t + Math.sin(time + h.phase) * 0.01, heartScale * h.shell);
-        const px = cx + pt.x + Math.cos(time * 1.2 + h.phase) * 1.2 * zoom;
-        const py = cy - 6 * zoom + pt.y + Math.sin(time * 1.2 + h.phase) * 1.2 * zoom;
-        const twinkle = 0.58 + 0.42 * Math.sin(time * 2.1 + h.phase);
-        ctx.globalAlpha = twinkle * (h.shell > 0.95 ? 0.95 : 0.48);
-        ctx.fillStyle = h.warm > 0.84 ? "#ffaad4" : h.warm > 0.72 ? "#cfa8ff" : h.warm > 0.22 ? "#ffd166" : "#93ecff";
-        ctx.beginPath();
-        ctx.arc(px, py, h.size * Math.max(0.8, Math.min(1.55, zoom)), 0, Math.PI * 2);
+        ctx.arc(px, py, r.size * Math.max(0.75, Math.min(1.55, zoom)), 0, Math.PI * 2);
         ctx.fill();
       }
 
