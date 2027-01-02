@@ -524,3 +524,372 @@ Pasamos a 2027 juntos y espero que sigamos pasando en el tiempo días, meses y a
     document.getElementById("closeLetterBtn").addEventListener("click", () => letterModal.classList.remove("open"));
     document.getElementById("closePhotoBtn").addEventListener("click", () => photoModal.classList.remove("open"));
     [letterModal, photoModal].forEach((m) => m.addEventListener("click", (e) => {
+      if (e.target === m) m.classList.remove("open");
+    }));
+
+    const world = document.getElementById("world");
+    const coreAnchor = document.getElementById("coreAnchor");
+    const baseRadius = Math.min(window.innerWidth, window.innerHeight) * 0.84;
+
+    const photoItems = FOTOS.map((f, i) => {
+      const unit = document.createElement("div");
+      unit.className = "photo-unit";
+
+      const frame = document.createElement("div");
+      frame.className = "photo-frame";
+      const img = document.createElement("img");
+      img.src = f.src;
+      img.alt = f.nick;
+      img.onerror = () => {
+        img.remove();
+        const fb = document.createElement("div");
+        fb.className = "photo-fallback";
+        fb.textContent = `${i + 1}`;
+        frame.appendChild(fb);
+      };
+      frame.appendChild(img);
+
+      const paletteEntry = CAPTION_PALETTE[i % CAPTION_PALETTE.length];
+      const cap = document.createElement("div");
+      cap.className = "photo-caption";
+      cap.style.setProperty("--cap-color", paletteEntry.color);
+      cap.style.setProperty("--cap-glow", paletteEntry.glow);
+      cap.textContent = f.text;
+
+      unit.appendChild(frame);
+      unit.appendChild(cap);
+
+      const openPhoto = (e) => {
+        if (moved) return;
+        e.stopPropagation();
+        document.getElementById("photoModalImg").src = f.src;
+        document.getElementById("photoModalNick").textContent = `${f.nick} · ✮.𖦹`;
+        document.getElementById("photoModalText").textContent = f.text;
+        photoModal.classList.add("open");
+        spawnBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 20);
+      };
+      unit.addEventListener("click", openPhoto);
+
+      world.appendChild(unit);
+
+      const n = FOTOS.length;
+      const y = 1 - (i / (n - 1)) * 1.72;
+      const rXZ = Math.sqrt(Math.max(0.24, 1 - y * y));
+      const theta = i * 2.3999632;
+      return {
+        el: unit,
+        x: Math.cos(theta) * rXZ * baseRadius,
+        y: y * baseRadius * 0.72,
+        z: Math.sin(theta) * rXZ * baseRadius
+      };
+    });
+
+    const nickItems = APODOS.map((name, i) => {
+      const el = document.createElement("div");
+      el.className = "nick-unit";
+      el.textContent = name;
+      world.appendChild(el);
+      const angle = (Math.PI * 2 * i) / APODOS.length;
+      const r = baseRadius * 0.68;
+      return { el, x: Math.cos(angle) * r, y: Math.sin(angle * 2) * 52, z: Math.sin(angle) * r };
+    });
+
+    const BASE_SPEED = 0.00055;
+    const MAX_VEL = 0.009;
+    let yaw = 0;
+    let pitch = 0.12;
+    let velYaw = BASE_SPEED;
+    let zoom = 0.92;
+    let dragging = false;
+    let moved = false;
+    let startX = 0, startY = 0;
+    let lastX = 0, lastY = 0;
+    let pinchStartDist = 0, pinchStartZoom = 0.92;
+
+    const viewport = document.getElementById("viewport");
+    viewport.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      moved = false;
+      startX = lastX = e.clientX;
+      startY = lastY = e.clientY;
+      velYaw *= 0.25;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) > 10) moved = true;
+      const step = Math.max(-0.025, Math.min(0.025, dx * 0.0014));
+      yaw += step;
+      velYaw = Math.max(-MAX_VEL, Math.min(MAX_VEL, step * 0.45));
+      pitch = Math.max(-0.55, Math.min(0.55, pitch + dy * 0.0014));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    window.addEventListener("pointerup", () => { dragging = false; });
+
+    viewport.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      zoom = Math.max(0.55, Math.min(1.65, zoom - e.deltaY * 0.0008));
+    }, { passive: false });
+
+    viewport.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 2) {
+        pinchStartDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        pinchStartZoom = zoom;
+      }
+    }, { passive: true });
+
+    viewport.addEventListener("touchmove", (e) => {
+      if (e.touches.length === 2 && pinchStartDist > 0) {
+        const d = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        zoom = Math.max(0.55, Math.min(1.65, pinchStartZoom * (d / pinchStartDist)));
+      }
+    }, { passive: true });
+
+    document.getElementById("zoomIn").addEventListener("click", () => { zoom = Math.min(1.65, zoom + 0.14); });
+    document.getElementById("zoomOut").addEventListener("click", () => { zoom = Math.max(0.55, zoom - 0.14); });
+
+    const canvas = document.getElementById("fxCanvas");
+    const ctx = canvas.getContext("2d");
+    let stars = [];
+    let bgGlyphs = [];
+    let heartSand = [];
+    let rootSwirl = [];
+    let sparks = [];
+
+    const SAND_COLORS = ["#ffd875", "#ffaad4", "#cfa8ff", "#93ecff", "#ffc285", "#fff2be"];
+
+    function heartPoint(t, scale) {
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      return { x: x * scale, y: y * scale };
+    }
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: 165 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.25 + 0.25,
+        a: Math.random(),
+        d: (Math.random() - 0.5) * 0.014
+      }));
+
+      bgGlyphs = Array.from({ length: 28 }, (_, i) => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        glyph: i % 2 === 0 ? "✮" : "𖦹",
+        size: 11 + Math.random() * 7,
+        phase: Math.random() * Math.PI * 2,
+        vy: -0.12 - Math.random() * 0.14
+      }));
+
+      heartSand = Array.from({ length: 360 }, (_, i) => {
+        const t = (i / 360) * Math.PI * 2;
+        const shell = Math.random() < 0.78 ? 0.96 + Math.random() * 0.07 : 0.86 + Math.random() * 0.1;
+        return {
+          t,
+          shell,
+          size: 0.95 + Math.random() * 1.65,
+          phase: Math.random() * Math.PI * 2,
+          warm: Math.random()
+        };
+      });
+
+      rootSwirl = Array.from({ length: 260 }, (_, i) => ({
+        u: i / 260,
+        speed: 0.0012 + Math.random() * 0.001,
+        size: 1.0 + Math.random() * 1.65,
+        alpha: 0.26 + Math.random() * 0.62,
+        color: i % 4 === 0 ? SAND_COLORS[(i / 4) % SAND_COLORS.length] : (i % 2 === 0 ? "#ffd875" : "#f5bf4c")
+      }));
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function spawnBurst(x, y, count = 28) {
+      for (let i = 0; i < count; i++) {
+        const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.28;
+        const sp = 1.1 + Math.random() * 2.5;
+        sparks.push({
+          x, y,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp,
+          life: 1,
+          decay: 0.013 + Math.random() * 0.011,
+          color: SAND_COLORS[Math.floor(Math.random() * SAND_COLORS.length)],
+          size: 2.6 + Math.random() * 1.6
+        });
+      }
+    }
+
+    coreAnchor.addEventListener("click", (e) => {
+      e.stopPropagation();
+      spawnBurst(e.clientX, e.clientY, 34);
+      velYaw = Math.min(MAX_VEL, velYaw + 0.0022);
+    });
+
+    viewport.addEventListener("click", (e) => {
+      if (moved) return;
+      spawnBurst(e.clientX, e.clientY, 16);
+    });
+
+    setInterval(() => {
+      if (!introGate.classList.contains("hidden")) return;
+      spawnBurst(
+        canvas.width * (0.18 + Math.random() * 0.64),
+        canvas.height * (0.16 + Math.random() * 0.36),
+        14
+      );
+    }, 4200);
+
+    let time = 0;
+    function renderFrame() {
+      time += 0.022;
+      if (!dragging) {
+        yaw += velYaw;
+        velYaw = velYaw * 0.96 + BASE_SPEED * 0.04;
+      }
+
+      const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+      const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+
+      const project = (p) => {
+        const x1 = p.x * cosY - p.z * sinY;
+        const z1 = p.x * sinY + p.z * cosY;
+        const y2 = p.y * cosP - z1 * sinP;
+        const z2 = p.y * sinP + z1 * cosP;
+        const depth = 820 / (820 - z2 * 0.5);
+        const sc = Math.max(0.54, Math.min(0.96, depth * zoom * 0.78));
+        return { x: x1 * depth * zoom, y: y2 * depth * zoom, z: z2, scale: sc };
+      };
+
+      photoItems.forEach((p) => {
+        const pr = project(p);
+        const vis = pr.z > -460 ? 1 : 0.22;
+        p.el.style.transform = `translate3d(${pr.x}px, ${pr.y}px, 0) scale(${pr.scale.toFixed(3)})`;
+        p.el.style.opacity = `${(vis * Math.min(1, 0.48 + (pr.z + 480) / 960)).toFixed(2)}`;
+        p.el.style.zIndex = `${Math.round(500 + pr.z)}`;
+      });
+
+      nickItems.forEach((n) => {
+        const pr = project(n);
+        n.el.style.transform = `translate(-50%, -50%) translate3d(${pr.x}px, ${pr.y}px, 0) scale(${Math.max(0.6, pr.scale * 0.9).toFixed(3)})`;
+        n.el.style.opacity = `${Math.max(0.24, Math.min(0.92, 0.45 + (pr.z + 420) / 840)).toFixed(2)}`;
+        n.el.style.zIndex = `${Math.round(480 + pr.z)}`;
+      });
+
+      const cx = canvas.width * 0.5;
+      const cy = canvas.height * 0.52;
+      const heartScale = Math.min(canvas.width, canvas.height) * 0.0112 * zoom;
+      const anchorScale = Math.max(0.65, Math.min(1.55, zoom));
+      coreAnchor.style.transform = `translate(-50%, -56%) scale(${anchorScale.toFixed(3)})`;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Fondo ilimitado: estrellas que envuelven al hacer zoom/rotar
+      const parallaxX = Math.sin(yaw) * 28 * zoom;
+      const parallaxY = Math.sin(pitch) * 22 * zoom;
+      for (const s of stars) {
+        s.a += s.d;
+        if (s.a < 0.14 || s.a > 1) s.d *= -1;
+        const wx = (((s.x + parallaxX) % canvas.width) + canvas.width) % canvas.width;
+        const wy = (((s.y + parallaxY) % canvas.height) + canvas.height) % canvas.height;
+        ctx.globalAlpha = s.a;
+        ctx.fillStyle = "#fff5d6";
+        ctx.beginPath();
+        ctx.arc(wx, wy, s.r * Math.max(0.8, Math.min(1.5, Math.sqrt(zoom))), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Variables ✮ y 𖦹 continuas en todo el fondo
+      for (const g of bgGlyphs) {
+        g.y += g.vy;
+        if (g.y < -28) {
+          g.y = canvas.height + 28;
+          g.x = Math.random() * canvas.width;
+        }
+        const gx = (((g.x + parallaxX * 1.35) % canvas.width) + canvas.width) % canvas.width;
+        const gy = (((g.y + parallaxY * 1.35) % canvas.height) + canvas.height) % canvas.height;
+        const pulse = 0.22 + 0.24 * Math.sin(time * 1.4 + g.phase);
+        ctx.globalAlpha = pulse;
+        ctx.fillStyle = g.glyph === "✮" ? "#ffd875" : "#e8c8ff";
+        ctx.font = `${(g.size * Math.max(0.85, Math.min(1.35, zoom))).toFixed(1)}px system-ui, sans-serif`;
+        ctx.fillText(g.glyph, gx, gy);
+      }
+
+      // Halo suave escalado con el centro
+      const glow = ctx.createRadialGradient(cx, cy - 6 * zoom, 10 * zoom, cx, cy - 6 * zoom, heartScale * 20);
+      glow.addColorStop(0, "rgba(255, 224, 130, 0.22)");
+      glow.addColorStop(0.6, "rgba(245, 185, 66, 0.06)");
+      glow.addColorStop(1, "rgba(245, 185, 66, 0)");
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 6 * zoom, heartScale * 20, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Remolino de arena multicolor desde la raíz inferior del corazón
+      const tip = heartPoint(Math.PI, heartScale);
+      const rootX = cx + tip.x;
+      const rootY = cy + tip.y - 6 * zoom;
+      const maxSwirl = Math.min(canvas.width, canvas.height) * 0.56 * zoom;
+
+      for (const r of rootSwirl) {
+        r.u = (r.u + r.speed) % 1;
+        const angle = r.u * Math.PI * 5.2 + time * 0.16;
+        const rad = (0.06 + Math.pow(r.u, 0.86) * 0.94) * maxSwirl;
+        const px = cx + Math.cos(angle) * rad * 0.84 + (rootX - cx) * (1 - r.u) * 0.4;
+        const py = rootY + Math.sin(angle) * rad * 0.34 + (r.u - 0.3) * 38 * zoom;
+        const fade = Math.sin(r.u * Math.PI);
+        ctx.globalAlpha = r.alpha * fade * 0.72;
+        ctx.fillStyle = r.color;
+        ctx.beginPath();
+        ctx.arc(px, py, r.size * Math.max(0.8, Math.min(1.6, zoom)), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Corazón central de arena mágica
+      for (const h of heartSand) {
+        const pt = heartPoint(h.t + Math.sin(time + h.phase) * 0.01, heartScale * h.shell);
+        const px = cx + pt.x + Math.cos(time * 1.2 + h.phase) * 1.2 * zoom;
+        const py = cy - 6 * zoom + pt.y + Math.sin(time * 1.2 + h.phase) * 1.2 * zoom;
+        const twinkle = 0.58 + 0.42 * Math.sin(time * 2.1 + h.phase);
+        ctx.globalAlpha = twinkle * (h.shell > 0.95 ? 0.95 : 0.48);
+        ctx.fillStyle = h.warm > 0.84 ? "#ffaad4" : h.warm > 0.72 ? "#cfa8ff" : h.warm > 0.22 ? "#ffd166" : "#93ecff";
+        ctx.beginPath();
+        ctx.arc(px, py, h.size * Math.max(0.8, Math.min(1.55, zoom)), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Chispas multicolores con tamaño controlado
+      sparks = sparks.filter((f) => f.life > 0);
+      for (const f of sparks) {
+        f.x += f.vx;
+        f.y += f.vy;
+        f.vx *= 0.985;
+        f.vy = f.vy * 0.985 + 0.02;
+        f.life -= f.decay;
+        const sz = Math.max(2.1, f.size * (0.62 + f.life * 0.38));
+        ctx.globalAlpha = Math.max(0, f.life);
+        ctx.fillStyle = f.color;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, sz, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      requestAnimationFrame(renderFrame);
+    }
+    renderFrame();
+  </script>
+</body>
+</html>
